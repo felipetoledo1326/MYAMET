@@ -1,0 +1,274 @@
+/* ============================================================
+   MYAMET · estilos globales y design tokens
+   ============================================================ */
+
+:root {
+  /* Superficies oscuras */
+  --c-bg-dark: #12161a;
+  --c-footer: #0c0f12;
+  --c-surface-dark: #181e23;
+  --c-border-dark: #262d33;
+  --c-border-dark-2: #2a3238;
+  --c-line-dark: #4a545d;
+
+  /* Superficies claras */
+  --c-bg-light: #f4f3ef;
+  --c-bg-alt: #e9e7e1;
+  --c-border-light: #d9d7d0;
+  --c-border-input: #8a877f;
+  --c-surface: #ffffff;
+
+  /* Texto */
+  --c-text: #14181c;
+  --c-text-2: #4a525a; /* secundario sobre claro */
+  --c-text-dark-1: #c3cad0; /* secundario sobre oscuro */
+  --c-text-dark-2: #a9b1b8;
+  --c-text-nav: #d4dadf;
+
+  /* Acentos */
+  --c-accent: #d9480f; /* botones (texto blanco) */
+  --c-accent-hover: #b23a0b;
+  --c-accent-text: #b23a0b; /* texto sobre claro */
+  --c-accent-dark: #f27b3a; /* texto sobre oscuro */
+  --c-wa: #1f7a4d;
+  --c-wa-hover: #17613d;
+  --c-error: #b42318;
+
+  /* Tipografía */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: 16px;
+  --section-y: 64px;
+  --header-offset: 88px;
+
+  --focus: var(--c-accent);
+
+  @media (min-width: 640px) {
+    --gutter: 24px;
+    --section-y: 80px;
+  }
+  @media (min-width: 960px) {
+    --gutter: 32px;
+    --section-y: 104px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: var(--header-offset);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg-light);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+/* Foco visible */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.on-dark {
+  --focus: var(--c-accent-dark);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--alt {
+  background: var(--c-bg-alt);
+}
+
+.section--dark {
+  background: var(--c-bg-dark);
+  color: var(--c-bg-light);
+  --focus: var(--c-accent-dark);
+}
+
+/* ---------- Tipografía ---------- */
+.eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-accent-text);
+}
+
+.section--dark .eyebrow,
+.eyebrow--dark {
+  color: var(--c-accent-dark);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(38px, 6vw, 54px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--c-text-2);
+}
+
+.section--dark .lead {
+  color: var(--c-text-dark-1);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 680px;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 14px 28px;
+  font-size: 16px;
+}
+
+.btn--primary {
+  background: var(--c-accent);
+  color: #fff;
+
+  &:hover {
+    background: var(--c-accent-hover);
+  }
+}
+
+.btn--outline {
+  border-color: var(--c-line-dark);
+  color: var(--c-bg-light);
+
+  &:hover {
+    border-color: var(--c-text-dark-1);
+  }
+}
+
+.btn--wa {
+  background: var(--c-wa);
+  color: #fff;
+
+  &:hover {
+    background: var(--c-wa-hover);
+  }
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Recuadro rayado para fotos pendientes */
+.placeholder-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(135deg, #d6d3cb 0 14px, #ddd9d3 14px 28px);
+  border: 1px solid #c9c6bd;
+
+  span {
+    background: var(--c-bg-light);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-text-2);
+  }
+}
+
+/* Enlace "Saltar al contenido" (visible solo con foco de teclado) */
+.saltar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--c-accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+main:focus {
+  outline: none;
+}

@@ -1,0 +1,40 @@
+<section id="fundador" class="section">
+  <div class="container fundador">
+    <div class="fundador__foto">
+      @if (foto) {
+        <img [src]="foto" [alt]="'Retrato de ' + nombre + ', fundador de MYAMET'" width="840" height="1040" />
+      } @else {
+        <div class="placeholder-photo fundador__placeholder">
+          <span>Foto: {{ nombre }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="fundador__texto">
+      <span class="eyebrow">Fundador</span>
+      <h2 class="title">{{ nombre }}</h2>
+      <p class="fundador__cargo">Fundador de MYAMET · Profesional del área metalmecánica</p>
+      <p class="lead">
+        Con aproximadamente 15 años de experiencia en el rubro industrial, he desarrollado trabajos de
+        mecanizado, operación de maquinaria, fabricación y soluciones técnicas. Mi experiencia en terreno me
+        ha permitido comprender las necesidades de la industria y la importancia de la precisión, la
+        responsabilidad y el cumplimiento de los estándares de calidad.
+      </p>
+      <p class="lead">
+        Con esa visión nace MYAMET: transformar años de experiencia y conocimiento técnico en un servicio
+        profesional, confiable y con proyección de crecimiento.
+      </p>
+
+      <ul class="chips" aria-label="Competencias">
+        @for (c of competencias; track c) {
+          <li>{{ c }}</li>
+        }
+      </ul>
+
+      <blockquote class="cita on-dark">
+        Mi objetivo es construir una empresa sólida, generar nuevas oportunidades y entregar soluciones que
+        aporten valor real a cada cliente y a la industria.
+      </blockquote>
+    </div>
+  </div>
+</section>

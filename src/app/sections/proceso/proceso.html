@@ -1,0 +1,18 @@
+<section id="proceso" class="section section--alt">
+  <div class="container proceso">
+    <div class="section-head">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2 class="title">De su necesidad a la solución</h2>
+    </div>
+
+    <ol class="pasos">
+      @for (p of pasos; track p.numero) {
+        <li>
+          <span class="pasos__num" aria-hidden="true">{{ p.numero }}</span>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.texto }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

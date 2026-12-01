@@ -1,0 +1,26 @@
+<section id="trabajos" class="section">
+  <div class="container trabajos">
+    <div class="section-head">
+      <span class="eyebrow">Trabajos realizados</span>
+      <h2 class="title">Nuestro trabajo habla por nosotros</h2>
+    </div>
+
+    <ul class="trabajos__grid">
+      @for (t of trabajos; track $index) {
+        <li>
+          <figure>
+            @if (t.imagen) {
+              <img [src]="t.imagen" [alt]="t.alt ?? t.nombre" loading="lazy" width="800" height="560" />
+            } @else {
+              <div class="placeholder-photo trabajos__ph"><span>Foto del trabajo</span></div>
+            }
+            <figcaption>
+              <strong>{{ t.nombre }}</strong>
+              <span>{{ t.detalle }}</span>
+            </figcaption>
+          </figure>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

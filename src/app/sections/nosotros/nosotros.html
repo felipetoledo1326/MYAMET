@@ -1,0 +1,38 @@
+<section id="nosotros" class="section">
+  <div class="container nosotros">
+    <div class="nosotros__texto">
+      <img class="nosotros__logo" src="img/myamet-negro.png" alt="MYAMET" width="1100" height="124" />
+      <span class="eyebrow">Quiénes somos</span>
+      <h2 class="title">Soluciones integrales en el área metalmecánica</h2>
+      <p class="lead">
+        Somos MYAMET, empresa dedicada al desarrollo, fabricación, reparación y mantenimiento de componentes
+        y estructuras metálicas. Contamos con experiencia en mecanizado convencional y CNC, trabajos de
+        torno, fresadora, soldadura y fabricación metalmecánica, con soluciones adaptadas a las necesidades
+        de cada cliente.
+      </p>
+      <p class="lead">
+        Creemos que cada proyecto es una oportunidad para demostrar nuestra capacidad técnica, compromiso y
+        pasión por el trabajo bien hecho.
+      </p>
+    </div>
+
+    <div class="nosotros__lado">
+      <div class="mision on-dark">
+        <span class="eyebrow eyebrow--dark">Nuestra misión</span>
+        <p>
+          Transformar las necesidades de nuestros clientes en soluciones metalmecánicas eficientes,
+          confiables y de calidad.
+        </p>
+      </div>
+
+      <ul class="valores">
+        @for (v of valores; track v.titulo) {
+          <li>
+            <strong>{{ v.titulo }}</strong>
+            <span>{{ v.texto }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

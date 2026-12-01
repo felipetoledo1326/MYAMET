@@ -1,0 +1,23 @@
+<section id="servicios" class="section section--alt">
+  <div class="container servicios">
+    <div class="servicios__head">
+      <div class="section-head">
+        <span class="eyebrow">Servicios</span>
+        <h2 class="title">Lo que hacemos</h2>
+      </div>
+      <p class="lead servicios__intro">
+        Desde una pieza de repuesto hasta estructuras completas, con soluciones adaptadas a cada cliente.
+      </p>
+    </div>
+
+    <ul class="grilla">
+      @for (s of servicios; track s.titulo) {
+        <li class="tarjeta">
+          <app-icon [name]="s.icono" [size]="36" [strokeWidth]="1.6" />
+          <h3>{{ s.titulo }}</h3>
+          <p>{{ s.texto }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

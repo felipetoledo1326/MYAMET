@@ -1,0 +1,28 @@
+<header class="header on-dark">
+  <div class="container header__inner">
+    <a class="brand" href="#inicio" aria-label="MYAMET, inicio" (click)="close()">
+      <img src="img/myamet-blanco.png" alt="MYAMET" width="1100" height="124" />
+      <span class="brand__tag">Servicios Metalmecánicos</span>
+    </a>
+
+    <button
+      #burger
+      type="button"
+      class="burger"
+      aria-controls="nav-principal"
+      [attr.aria-expanded]="open()"
+      [attr.aria-label]="open() ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggle()"
+    >
+      <app-icon [name]="open() ? 'close' : 'menu'" [size]="26" />
+    </button>
+
+    <nav id="nav-principal" class="nav" [class.nav--open]="open()" aria-label="Principal">
+      <a href="#nosotros" (click)="close()">Nosotros</a>
+      <a href="#servicios" (click)="close()">Servicios</a>
+      <a href="#fundador" (click)="close()">Fundador</a>
+      <a href="#proceso" (click)="close()">Cómo trabajamos</a>
+      <a class="btn btn--primary nav__cta" href="#cotizar" (click)="close()">Solicitar cotización</a>
+    </nav>
+  </div>
+</header>

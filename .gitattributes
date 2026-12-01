@@ -1,0 +1,7 @@
+# Normaliza fin de línea. Los archivos que se ejecutan en Linux (VPS / contenedores) deben ser LF.
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+Caddyfile* text eol=lf
+*.yml text eol=lf
+.env* text eol=lf

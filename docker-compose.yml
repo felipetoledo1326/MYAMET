@@ -1,0 +1,38 @@
+# Producción. En el VPS se usa SIEMPRE con:  docker compose -f docker-compose.yml ...
+# (así no se aplica docker-compose.override.yml, que es solo para este PC).
+name: myamet
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: myamet-web:latest
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Falta DOMAIN: cree el archivo .env (ver .env.example)}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - caddy_data:/data # certificados: NO borrar (evita límites de Let's Encrypt)
+      - caddy_config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - proxy
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+# Red compartida: un futuro sitio/servicio se conecta a ella con
+#   networks: { proxy: { external: true, name: myamet_proxy } }
+# y Caddy podrá hacerle reverse_proxy por nombre de servicio.
+networks:
+  proxy:
+    name: myamet_proxy

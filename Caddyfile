@@ -1,0 +1,66 @@
+# ===============================================================
+# Caddyfile de PRODUCCIÓN — MYAMET
+# El dominio viene de la variable de entorno DOMAIN (archivo .env).
+# Caddy obtiene y renueva solo el certificado HTTPS (Let's Encrypt).
+# ===============================================================
+
+{
+	# Correo para avisos de Let's Encrypt (opcional, recomendado):
+	# email contacto@myamet.cl
+}
+
+# www → dominio raíz (redirección permanente)
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
+
+{$DOMAIN} {
+	root * /srv
+	encode zstd gzip
+
+	# ---------- Cabeceras de seguridad (todas las respuestas) ----------
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		# CSP: Google Fonts (CSS inline + archivos en fonts.gstatic.com).
+		# style-src 'unsafe-inline' es necesario porque Angular inserta estilos de componentes.
+		# Los enlaces a wa.me son navegación normal (no los restringe la CSP).
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+		-Server
+	}
+
+	# ---------- Caché ----------
+	# Archivos con hash en el nombre (ej.: main-J6VVKNRM.js): 1 año, inmutables.
+	@hashed path_regexp -[A-Z0-9]{8}\.(js|css|woff2?|png|jpe?g|webp|avif|svg)$
+	handle @hashed {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Recursos de public/ SIN hash (logos, favicon): 1 día, para poder reemplazarlos.
+	@assets path *.png *.jpg *.jpeg *.webp *.avif *.svg *.ico *.woff *.woff2
+	handle @assets {
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+
+	# index.html y cualquier otra ruta: siempre se revalida (sin caché).
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# ---------------------------------------------------------------
+# EJEMPLO para un futuro subdominio (descomentar y adaptar).
+# El servicio debe estar en la red Docker "proxy" (ver docker-compose.yml).
+#
+# app.{$DOMAIN} {
+# 	encode zstd gzip
+# 	reverse_proxy nombre-del-servicio:3000
+# }
+# ---------------------------------------------------------------

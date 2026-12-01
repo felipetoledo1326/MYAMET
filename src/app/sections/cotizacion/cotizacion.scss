@@ -1,0 +1,188 @@
+:host {
+  display: block;
+}
+
+.cotizar {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+}
+
+.cotizar__info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.cotizar__titulo {
+  font-size: clamp(40px, 7vw, 58px);
+}
+
+.contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--c-border-dark-2);
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: var(--c-accent-dark);
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--c-text-dark-2);
+  }
+
+  strong {
+    font-size: 17px;
+    color: var(--c-bg-light);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Tarjeta clara del formulario */
+.tarjeta {
+  --focus: var(--c-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px 20px;
+  background: var(--c-bg-light);
+  color: var(--c-text);
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0 14px;
+    background: var(--c-surface);
+    border: 1.5px solid var(--c-border-input);
+    border-radius: 0;
+    color: var(--c-text);
+    font: inherit;
+    font-size: 16px;
+  }
+
+  input,
+  select {
+    height: 48px;
+  }
+
+  select {
+    padding-inline: 10px;
+  }
+
+  textarea {
+    padding-block: 12px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--c-error);
+  }
+}
+
+.req {
+  color: var(--c-error);
+}
+
+.error {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-error);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  background: var(--c-bg-alt);
+}
+
+.preview__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+}
+
+.preview__texto {
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.btn--enviar {
+  min-height: 56px;
+  padding: 16px 20px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.nota {
+  font-size: 13px;
+  text-align: center;
+  color: var(--c-text-2);
+}
+
+@media (min-width: 640px) {
+  .tarjeta {
+    padding: 40px;
+  }
+
+  .campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .cotizar {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+  }
+}

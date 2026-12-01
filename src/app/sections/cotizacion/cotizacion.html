@@ -1,0 +1,142 @@
+<section id="cotizar" class="section section--dark">
+  <div class="container cotizar">
+    <div class="cotizar__info">
+      <span class="eyebrow">Cotización</span>
+      <h2 class="title cotizar__titulo">Cuéntenos qué necesita</h2>
+      <p class="lead">
+        Complete el formulario y su solicitud llegará directo al WhatsApp de MYAMET, ya ordenada. Luego puede
+        adjuntar planos o fotos en la misma conversación.
+      </p>
+
+      <ul class="contacto">
+        <li>
+          <app-icon name="whatsapp" [size]="22" />
+          <div>
+            <span>WhatsApp · {{ sitio.fundador }}</span>
+            <strong>{{ sitio.whatsappDisplay }}</strong>
+          </div>
+        </li>
+        <li>
+          <app-icon name="mail" [size]="22" />
+          <div>
+            <span>Correo</span>
+            <strong>{{ sitio.email }}</strong>
+          </div>
+        </li>
+        <li>
+          <app-icon name="pin" [size]="22" />
+          <div>
+            <span>Taller</span>
+            <strong>{{ sitio.direccion }}</strong>
+          </div>
+        </li>
+        <li>
+          <app-icon name="clock" [size]="22" />
+          <div>
+            <span>Horario</span>
+            <strong>{{ sitio.horario }}</strong>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="tarjeta" novalidate (submit)="enviar($event)" aria-labelledby="form-titulo">
+      <h3 id="form-titulo">Solicitud de cotización</h3>
+
+      <div class="campos">
+        <div class="campo">
+          <label for="q-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+          <input
+            id="q-nombre"
+            type="text"
+            autocomplete="name"
+            placeholder="Su nombre"
+            [formField]="f.nombre"
+            [attr.aria-describedby]="f.nombre().touched() && f.nombre().invalid() ? 'err-nombre' : null"
+          />
+          @if (f.nombre().touched() && f.nombre().invalid()) {
+            <p class="error" id="err-nombre" role="alert">{{ f.nombre().errors()[0]?.message }}</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="q-empresa">Empresa (opcional)</label>
+          <input
+            id="q-empresa"
+            type="text"
+            autocomplete="organization"
+            placeholder="Razón social"
+            [formField]="f.empresa"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="q-servicio">Tipo de trabajo</label>
+          <select id="q-servicio" [formField]="f.servicio">
+            @for (o of servicios; track o) {
+              <option [value]="o">{{ o }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="q-material">Material</label>
+          <select id="q-material" [formField]="f.material">
+            @for (o of materiales; track o) {
+              <option [value]="o">{{ o }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="q-cantidad">Cantidad</label>
+          <input
+            id="q-cantidad"
+            type="number"
+            inputmode="numeric"
+            placeholder="1"
+            [formField]="f.cantidad"
+            [attr.aria-describedby]="f.cantidad().touched() && f.cantidad().invalid() ? 'err-cantidad' : null"
+          />
+          @if (f.cantidad().touched() && f.cantidad().invalid()) {
+            <p class="error" id="err-cantidad" role="alert">{{ f.cantidad().errors()[0]?.message }}</p>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="q-plazo">¿Para cuándo lo necesita?</label>
+          <select id="q-plazo" [formField]="f.plazo">
+            @for (o of plazos; track o) {
+              <option [value]="o">{{ o }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="q-detalle">Describa la pieza o el trabajo <span class="req" aria-hidden="true">*</span></label>
+        <textarea
+          id="q-detalle"
+          rows="4"
+          placeholder="Ej.: eje de 400 mm, Ø84 en asiento de rodamiento, chavetero de 12 mm. Tengo plano en PDF."
+          [formField]="f.detalle"
+          [attr.aria-describedby]="f.detalle().touched() && f.detalle().invalid() ? 'err-detalle' : null"
+        ></textarea>
+        @if (f.detalle().touched() && f.detalle().invalid()) {
+          <p class="error" id="err-detalle" role="alert">{{ f.detalle().errors()[0]?.message }}</p>
+        }
+      </div>
+
+      <div class="preview">
+        <span class="preview__label" id="preview-label">Así llegará su mensaje</span>
+        <p class="preview__texto" aria-labelledby="preview-label">{{ mensaje() }}</p>
+      </div>
+
+      <button type="submit" class="btn btn--wa btn--enviar">
+        <app-icon name="whatsapp" [size]="22" [strokeWidth]="2" />
+        Enviar cotización por WhatsApp
+      </button>
+      <p class="nota">Se abrirá WhatsApp con el mensaje listo. Solo tiene que presionar enviar.</p>
+    </form>
+  </div>
+</section>

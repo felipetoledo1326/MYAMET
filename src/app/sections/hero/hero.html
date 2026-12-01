@@ -1,0 +1,83 @@
+<section id="inicio" class="section--dark hero">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow hero__eyebrow"><i aria-hidden="true"></i>Soluciones integrales metalmecánicas</span>
+      <h1 class="hero__title">Precisión que se fabrica.<br />Confianza que perdura.</h1>
+      <p class="hero__text">
+        Desarrollo, fabricación, reparación y mantenimiento de componentes y estructuras metálicas, con
+        mecanizado convencional y CNC adaptado a las necesidades de cada cliente.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#cotizar">
+          Cotizar mi proyecto <app-icon name="arrow" [size]="18" [strokeWidth]="2" />
+        </a>
+        <a class="btn btn--outline btn--lg" [href]="waDirecto" target="_blank" rel="noopener">
+          <app-icon name="whatsapp" [size]="18" [strokeWidth]="2" />
+          Hablar por WhatsApp
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__art">
+      <div class="plano">
+        <svg viewBox="0 0 520 360" width="100%" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="plano-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#232A30" stroke-width="1" />
+            </pattern>
+            <marker
+              id="plano-ar"
+              viewBox="0 0 10 10"
+              refX="5"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0 0L10 5L0 10z" fill="#F27B3A" />
+            </marker>
+          </defs>
+          <rect width="520" height="360" fill="url(#plano-grid)" />
+          <!-- línea de centro -->
+          <line x1="30" y1="170" x2="490" y2="170" stroke="#6B7680" stroke-width="1" stroke-dasharray="14 4 3 4" />
+          <!-- eje escalonado, 4 tramos -->
+          <rect x="60" y="140" width="90" height="60" fill="#20272D" stroke="#D4DADF" stroke-width="2" />
+          <rect x="150" y="115" width="150" height="110" fill="#20272D" stroke="#D4DADF" stroke-width="2" />
+          <rect x="300" y="128" width="80" height="84" fill="#20272D" stroke="#D4DADF" stroke-width="2" />
+          <rect x="380" y="145" width="80" height="50" fill="#20272D" stroke="#D4DADF" stroke-width="2" />
+          <rect x="196" y="115" width="58" height="10" fill="none" stroke="#D4DADF" stroke-width="1.2" />
+          <!-- cotas -->
+          <line x1="60" y1="210" x2="60" y2="262" stroke="#6B7680" />
+          <line x1="460" y1="200" x2="460" y2="262" stroke="#6B7680" />
+          <line x1="64" y1="255" x2="456" y2="255" stroke="#F27B3A" stroke-width="1.5" marker-start="url(#plano-ar)" marker-end="url(#plano-ar)" />
+          <text x="260" y="248" fill="#F27B3A" font-family="Barlow Condensed, sans-serif" font-size="16" text-anchor="middle">400 ± 0,05</text>
+          <line x1="150" y1="105" x2="300" y2="105" stroke="#F27B3A" stroke-width="1.5" marker-start="url(#plano-ar)" marker-end="url(#plano-ar)" />
+          <text x="225" y="97" fill="#F27B3A" font-family="Barlow Condensed, sans-serif" font-size="16" text-anchor="middle">150</text>
+          <line x1="320" y1="132" x2="320" y2="208" stroke="#F27B3A" stroke-width="1.5" marker-start="url(#plano-ar)" marker-end="url(#plano-ar)" />
+          <text x="330" y="174" fill="#F27B3A" font-family="Barlow Condensed, sans-serif" font-size="15">Ø84 h7</text>
+          <line x1="170" y1="119" x2="170" y2="221" stroke="#F27B3A" stroke-width="1.5" marker-start="url(#plano-ar)" marker-end="url(#plano-ar)" />
+          <text x="178" y="200" fill="#F27B3A" font-family="Barlow Condensed, sans-serif" font-size="15">Ø110</text>
+          <!-- cajetín -->
+          <rect x="300" y="282" width="200" height="62" fill="none" stroke="#4A545D" />
+          <line x1="300" y1="303" x2="500" y2="303" stroke="#4A545D" />
+          <text x="310" y="298" fill="#C3CAD0" font-family="Inter, sans-serif" font-size="11" letter-spacing="1.5">MYAMET · EJE ESCALONADO</text>
+          <text x="310" y="320" fill="#A9B1B8" font-family="Inter, sans-serif" font-size="10">MATERIAL: ACERO SAE 1045</text>
+          <text x="310" y="336" fill="#A9B1B8" font-family="Inter, sans-serif" font-size="10">ESC. 1:2 · MM · TORNO CNC</text>
+        </svg>
+      </div>
+      <p class="hero__caption">Trabajamos desde su plano, croquis o pieza de muestra.</p>
+    </div>
+  </div>
+
+  <div class="datos">
+    <ul class="container datos__grid">
+      @for (d of datos; track d.valor) {
+        <li>
+          <span class="datos__valor">{{ d.valor }}</span>
+          <span class="datos__texto">{{ d.texto }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+.wa {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%; /* único elemento redondeado del sitio */
+  background: var(--c-wa);
+  color: #fff;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+
+  &:hover {
+    background: var(--c-wa-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* visibility:hidden lo saca también del orden de tabulación */
+.wa--oculto {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .wa {
+    right: 28px;
+    bottom: 28px;
+  }
+}

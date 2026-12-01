@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.hero {
+  padding: 0;
+}
+
+.hero__grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  padding-block: 56px 48px;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  i {
+    flex: none;
+    width: 32px;
+    height: 2px;
+    background: var(--c-accent-dark);
+  }
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(44px, 11vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.hero__text {
+  max-width: 580px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--c-text-dark-1);
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  .btn {
+    width: 100%;
+  }
+}
+
+.hero__art {
+  min-width: 0;
+}
+
+.plano {
+  padding: 16px;
+  background: var(--c-surface-dark);
+  border: 1px solid var(--c-border-dark-2);
+
+  svg {
+    display: block;
+    height: auto;
+  }
+}
+
+.hero__caption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--c-text-dark-2);
+}
+
+/* Franja de datos */
+.datos {
+  border-top: 1px solid var(--c-border-dark);
+}
+
+.datos__grid {
+  display: grid;
+  gap: 24px;
+  margin-block: 0;
+  padding-block: 28px;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.datos__valor {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--c-bg-light);
+}
+
+.datos__texto {
+  font-size: 14px;
+  color: var(--c-text-dark-2);
+}
+
+@media (min-width: 640px) {
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    .btn {
+      width: auto;
+    }
+  }
+
+  .plano {
+    padding: 20px;
+  }
+
+  .datos__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .hero__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+    padding-block: 88px 72px;
+  }
+
+  .hero__text {
+    font-size: 19px;
+  }
+
+  .datos__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .datos__valor {
+    font-size: 34px;
+  }
+}

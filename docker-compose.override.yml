@@ -1,0 +1,8 @@
+# SOLO LOCAL (este PC). Docker Compose lo aplica solo con `docker compose up`.
+# En el VPS NO se usa: allí se ejecuta con `-f docker-compose.yml`.
+services:
+  web:
+    ports: !override
+      - "80:80" # solo HTTP en http://localhost
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro

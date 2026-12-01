@@ -1,0 +1,117 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header {
+  background: var(--c-bg-dark);
+  color: var(--c-bg-light);
+  border-bottom: 1px solid var(--c-border-dark);
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--c-bg-light);
+  text-decoration: none;
+
+  img {
+    display: block;
+    height: 26px;
+    width: auto;
+  }
+}
+
+.brand__tag {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-text-dark-2);
+}
+
+/* Botón hamburguesa (móvil) */
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 1.5px solid var(--c-line-dark);
+  color: var(--c-bg-light);
+  cursor: pointer;
+}
+
+/* Navegación: panel desplegable en móvil */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px var(--gutter) 20px;
+  background: var(--c-bg-dark);
+  border-bottom: 1px solid var(--c-border-dark);
+
+  a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--c-text-nav);
+    font-size: 16px;
+    text-decoration: none;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.nav--open {
+  display: flex;
+}
+
+.nav__cta {
+  margin-top: 8px;
+}
+
+@media (min-width: 960px) {
+  .burger {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+
+    a:not(.btn) {
+      min-height: 44px;
+      font-size: 15px;
+    }
+  }
+
+  .nav__cta {
+    margin-top: 0;
+  }
+}
