@@ -8,7 +8,7 @@ Guía para seguir **por primera vez**, de principio a fin. Todo se ejecuta con D
 |---|---|
 | `Dockerfile` | Compila Angular y deja solo los archivos estáticos dentro de Caddy |
 | `Caddyfile` | Configuración de **producción** (dominio, HTTPS, caché, seguridad) |
-| `Caddyfile.local` | Igual, pero en `http://localhost` (solo para probar en su PC) |
+| `Caddyfile.local` | Igual, pero en `http://localhost:4200` (solo para probar en su PC) |
 | `docker-compose.yml` | Servicio de **producción** |
 | `docker-compose.override.yml` | Ajustes **solo locales** (Compose lo aplica solo en su PC) |
 | `.env` | Define `DOMAIN` (no se sube a Git) |
@@ -26,11 +26,11 @@ Guía para seguir **por primera vez**, de principio a fin. Todo se ejecuta con D
    docker compose up -d --build
    docker compose ps
    ```
-3. Abra <http://localhost>. Debe cargar la landing, los logos y las fuentes, el menú debe desplazarse a cada sección, y el formulario de cotización debe abrir WhatsApp con el mensaje armado.
+3. Abra <http://localhost:4200>. Debe cargar la landing, los logos y las fuentes, el menú debe desplazarse a cada sección, y el formulario de cotización debe abrir WhatsApp con el mensaje armado.
 4. Revise las cabeceras:
    ```powershell
-   curl.exe -I http://localhost
-   curl.exe -I http://localhost/index.html
+   curl.exe -I http://localhost:4200
+   curl.exe -I http://localhost:4200/index.html
    ```
 5. Para detener: `docker compose down` (no borra datos de certificados).
 

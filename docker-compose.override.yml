@@ -3,6 +3,6 @@
 services:
   web:
     ports: !override
-      - "80:80" # solo HTTP en http://localhost
+      - "4200:80" # solo HTTP en http://localhost:4200 (mismo puerto que ng serve)
     volumes:
       - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
