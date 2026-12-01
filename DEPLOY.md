@@ -203,7 +203,7 @@ Ambas respuestas deben ser **la IP de su VPS**. No continúe hasta que lo sean.
 ### 5.1 Subir el proyecto a GitHub (desde su PC, una sola vez)
 Cree un repositorio **privado** vacío en GitHub (sin README) y luego:
 ```bash
-git remote add origin git@github.com:USUARIO/myamet-landing.git
+git remote add origin git@github.com:felipetoledo1326/MYAMET.git
 git branch -M main
 git push -u origin main
 ```
@@ -228,7 +228,7 @@ chmod 600 ~/.ssh/config
 
 ### 5.3 Clonar, configurar y levantar
 ```bash
-git clone git@github.com:USUARIO/myamet-landing.git ~/myamet
+git clone git@github.com:felipetoledo1326/MYAMET.git ~/myamet
 cd ~/myamet
 cp .env.example .env
 nano .env        # deje: DOMAIN=myamet.cl
