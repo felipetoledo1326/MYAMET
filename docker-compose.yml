@@ -10,7 +10,7 @@ services:
     image: myamet-web:latest
     restart: unless-stopped
     environment:
-      DOMAIN: ${DOMAIN:?Falta DOMAIN: cree el archivo .env (ver .env.example)}
+      DOMAIN: "${DOMAIN:?Falta DOMAIN - cree el archivo .env (ver .env.example)}"
     ports:
       - "80:80"
       - "443:443"

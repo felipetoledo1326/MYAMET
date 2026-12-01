@@ -3,10 +3,25 @@
 # El dominio viene de la variable de entorno DOMAIN (archivo .env).
 # Caddy obtiene y renueva solo el certificado HTTPS (Let's Encrypt).
 # ===============================================================
-
 {
 	# Correo para avisos de Let's Encrypt (opcional, recomendado):
 	# email contacto@myamet.cl
+}
+
+# Cabeceras de seguridad, reutilizables en cualquier sitio de este archivo.
+# CSP: Google Fonts (CSS inline + archivos en fonts.gstatic.com).
+# style-src 'unsafe-inline' es necesario porque Angular inserta estilos de componentes.
+# Los enlaces a wa.me son navegación normal (no los restringe la CSP).
+(seguridad) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+		-Server
+	}
 }
 
 # www → dominio raíz (redirección permanente)
@@ -17,20 +32,7 @@ www.{$DOMAIN} {
 {$DOMAIN} {
 	root * /srv
 	encode zstd gzip
-
-	# ---------- Cabeceras de seguridad (todas las respuestas) ----------
-	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		X-Content-Type-Options "nosniff"
-		X-Frame-Options "DENY"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
-		# CSP: Google Fonts (CSS inline + archivos en fonts.gstatic.com).
-		# style-src 'unsafe-inline' es necesario porque Angular inserta estilos de componentes.
-		# Los enlaces a wa.me son navegación normal (no los restringe la CSP).
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
-		-Server
-	}
+	import seguridad
 
 	# ---------- Caché ----------
 	# Archivos con hash en el nombre (ej.: main-J6VVKNRM.js): 1 año, inmutables.
@@ -53,14 +55,23 @@ www.{$DOMAIN} {
 		try_files {path} /index.html
 		file_server
 	}
+
+	# Errores (ej. un archivo con hash que ya no existe): nunca se cachean
+	# y conservan las cabeceras de seguridad.
+	handle_errors {
+		import seguridad
+		header Cache-Control "no-store"
+		respond "{err.status_code} {err.status_text}"
+	}
 }
 
 # ---------------------------------------------------------------
 # EJEMPLO para un futuro subdominio (descomentar y adaptar).
-# El servicio debe estar en la red Docker "proxy" (ver docker-compose.yml).
+# El servicio debe estar en la red Docker "myamet_proxy" (ver docker-compose.yml).
 #
 # app.{$DOMAIN} {
 # 	encode zstd gzip
+# 	import seguridad
 # 	reverse_proxy nombre-del-servicio:3000
 # }
 # ---------------------------------------------------------------

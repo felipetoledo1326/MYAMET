@@ -3,16 +3,12 @@
 # Mismo comportamiento que producción, pero en el puerto 80 y sin HTTPS.
 # Se monta con docker-compose.override.yml (solo en este PC).
 # ===============================================================
-
 {
 	auto_https off
 }
 
-:80 {
-	root * /srv
-	encode zstd gzip
-
-	# Cabeceras de seguridad (sin HSTS: en http://localhost no aplica)
+# Cabeceras de seguridad (sin HSTS: en http://localhost no aplica)
+(seguridad) {
 	header {
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
@@ -21,6 +17,12 @@
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 		-Server
 	}
+}
+
+:80 {
+	root * /srv
+	encode zstd gzip
+	import seguridad
 
 	@hashed path_regexp -[A-Z0-9]{8}\.(js|css|woff2?|png|jpe?g|webp|avif|svg)$
 	handle @hashed {
@@ -38,5 +40,11 @@
 		header Cache-Control "no-cache"
 		try_files {path} /index.html
 		file_server
+	}
+
+	handle_errors {
+		import seguridad
+		header Cache-Control "no-store"
+		respond "{err.status_code} {err.status_text}"
 	}
 }
